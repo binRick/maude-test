@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users Table</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/w2ui@1.5.3/w2ui.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/w2ui@1.5.3/w2ui.min.js"></script>
+</head>
+<body>
+    <h1>Users</h1>
+    <div id="users_table" style="width: 100%; height: 400px;"></div>
+    <script type="text/javascript">
+        $(function () {
+            $('#users_table').w2grid({
+                name: 'users_grid',
+                show: {
+                    toolbar: true,
+                    footer: true
+                },
+                columns: [
+                    { field: 'id', caption: 'ID', size: '50px', sortable: true },
+                    { field: 'name', caption: 'Name', size: '150px', sortable: true },
+                    { field: 'email', caption: 'Email', size: '200px', sortable: true }
+                ],
+                records: [
+                    {% for user in users %}
+                    { recid: {{ user[0] }}, id: {{ user[0] }}, name: "{{ user[1] }}", email: "{{ user[2] }}" }{% if not loop.last %},{% endif %}
+                    {% endfor %}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>
